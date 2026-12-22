@@ -85,7 +85,7 @@ const defaultItems: LineItem[] = [
     rate: 120,
     discountType: "percent",
     discountValue: 5,
-    gstSlab: 12,
+    gstSlab: 5,
   },
   {
     id: "sample-3",

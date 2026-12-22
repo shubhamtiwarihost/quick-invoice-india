@@ -41,7 +41,7 @@ export const INDIAN_STATES: IndianState[] = [
   { name: "Kerala", code: "32", capital: "Thiruvananthapuram", type: "State", zone: "Southern" },
   { name: "Tamil Nadu", code: "33", capital: "Chennai", type: "State", zone: "Southern" },
   { name: "Puducherry", code: "34", capital: "Puducherry", type: "Union Territory", zone: "Southern" },
-  { name: "Andaman and Nicobar Islands", code: "35", capital: "Port Blair", type: "Union Territory", zone: "Southern" },
+  { name: "Andaman and Nicobar Islands", code: "35", capital: "Sri Vijaya Puram (Port Blair)", type: "Union Territory", zone: "Southern" },
   { name: "Telangana", code: "36", capital: "Hyderabad", type: "State", zone: "Southern" },
   { name: "Andhra Pradesh", code: "37", capital: "Amaravati", type: "State", zone: "Southern" },
   { name: "Ladakh", code: "38", capital: "Leh", type: "Union Territory", zone: "Northern" },

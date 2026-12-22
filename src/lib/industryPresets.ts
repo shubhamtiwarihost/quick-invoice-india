@@ -265,7 +265,7 @@ export const kiranaPreset: InvoiceDraft = {
       rate: 440,
       discountType: "flat",
       discountValue: 10,
-      gstSlab: 0,
+      gstSlab: 5,
     },
     {
       id: "kir-2",
@@ -309,7 +309,7 @@ export const kiranaPreset: InvoiceDraft = {
       rate: 495,
       discountType: "flat",
       discountValue: 0,
-      gstSlab: 0,
+      gstSlab: 5,
     },
     {
       id: "kir-6",

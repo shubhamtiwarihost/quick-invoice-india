@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "retail revenue dashboard",
     "gst sales report CSV",
   ],
+  robots: { index: false, follow: true },
   alternates: {
     canonical: "https://swiftgst.in/analytics/",
   },

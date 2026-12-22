@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Store Back-Office Dashboard",
   description:
     "Merchant back-office overview: daily sales, invoice count, stock depletion alerts, customer Udhaar ledger balance, and 1-click POS terminal launcher.",
+  robots: { index: false, follow: true },
   alternates: {
     canonical: "https://swiftgst.in/dashboard/",
   },

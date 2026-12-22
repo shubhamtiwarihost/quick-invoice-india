@@ -492,10 +492,111 @@ function generateAdditionalTemplates() {
     .replace(/System Integration &amp; API Setup Deliverables/g, "Pure Banarasi Silk Fabric Material (HSN 5007)");
   fs.writeFileSync(path.join(templatesDir, "boutique-tailoring-bill-format.xlsx"), boutiqueContent, "utf8");
 
-  const kiranaContent = fs.readFileSync(path.join(templatesDir, "freelancer-simple-bill-format.docx"), "utf8")
-    .replace(/TAX INVOICE \/ FREELANCE BILL/g, "KIRANA STORE RETAIL BILL & CASH MEMO")
-    .replace(/Full-Stack Web Application Development Sprint/g, "Aashirvaad Chakki Atta (10kg) - 0% GST")
-    .replace(/UI\/UX Mobile App Figma Design System/g, "Fortune Sunflower Refined Oil (1L) - 5% GST");
+  // Reuses the page styles from the freelancer template; the bill itself is kirana-specific.
+  const freelancerHtml = fs.readFileSync(path.join(templatesDir, "freelancer-simple-bill-format.docx"), "utf8");
+  const kiranaHead = freelancerHtml
+    .slice(0, freelancerHtml.indexOf("<body>"))
+    .replace(/<title>[^<]*<\/title>/, "<title>Kirana Store Bill Template</title>");
+  const kiranaContent = kiranaHead + `<body>
+  <div class="header">
+    <div class="title">KIRANA STORE RETAIL BILL &amp; CASH MEMO</div>
+    <div class="subtitle">Sample entries. Replace them with your own shop details and items.</div>
+  </div>
+
+  <table class="meta-table">
+    <tr>
+      <td width="50%">
+        <div class="box">
+          <strong>SHOP DETAILS</strong><br>
+          Name: <em>Mahalaxmi Supermarket &amp; Kirana Stores</em><br>
+          Address: Shop No. 4, Commercial Complex, Kothrud, Pune 411038<br>
+          GSTIN: 27AAAGM8765C1Z1<br>
+          Phone: +91 94220 87654
+        </div>
+      </td>
+      <td width="5%"></td>
+      <td width="45%">
+        <div class="box">
+          <strong>BILL DETAILS</strong><br>
+          Bill No: <strong>KIR-2026-512</strong><br>
+          Date: 05-Sep-2026<br>
+          Customer: Walk-in Retail Customer<br>
+          Place of Supply: 27-Maharashtra (CGST + SGST)
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th>Sr</th>
+        <th>Item</th>
+        <th>HSN</th>
+        <th>Qty</th>
+        <th>Rate (₹)</th>
+        <th>Taxable (₹)</th>
+        <th>GST</th>
+        <th>Total (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Aashirvaad Chakki Atta (10 kg pack)</td>
+        <td>1101</td>
+        <td>2 Bags</td>
+        <td>₹440</td>
+        <td>₹880</td>
+        <td>5%</td>
+        <td>₹924</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Fortune Sunflower Refined Oil (1 L)</td>
+        <td>1512</td>
+        <td>4 Pcs</td>
+        <td>₹150</td>
+        <td>₹600</td>
+        <td>5%</td>
+        <td>₹630</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Toor Dal, loose</td>
+        <td>0713</td>
+        <td>2 Kg</td>
+        <td>₹160</td>
+        <td>₹320</td>
+        <td>0%</td>
+        <td>₹320</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Iodised Salt (1 kg)</td>
+        <td>2501</td>
+        <td>2 Pcs</td>
+        <td>₹28</td>
+        <td>₹56</td>
+        <td>0%</td>
+        <td>₹56</td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="5" style="text-align: right;">GRAND TOTAL:</td>
+        <td>₹1,856</td>
+        <td>₹74</td>
+        <td>₹1,930</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="bank-box">
+    <strong>TAX SPLIT:</strong> CGST ₹37 + SGST ₹37<br>
+    Branded, pre-packed atta, rice and dal are 5%. The same items sold loose are 0%.<br>
+    UPI: mahalaxmikirana@oksbi
+  </div>
+</body>
+</html>`;
   fs.writeFileSync(path.join(templatesDir, "kirana-retail-cash-memo-format.docx"), kiranaContent, "utf8");
 
   console.log("✓ Created boutique-tailoring-bill-format.xlsx and kirana-retail-cash-memo-format.docx");

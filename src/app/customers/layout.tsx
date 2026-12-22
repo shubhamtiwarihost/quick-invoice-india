@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "small business khata software",
     "free digital bahi khata",
   ],
+  robots: { index: false, follow: true },
   alternates: {
     canonical: "https://swiftgst.in/customers/",
   },

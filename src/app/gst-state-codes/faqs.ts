@@ -41,6 +41,11 @@ export const STATE_CODE_FAQS: StateCodeFaq[] = [
       "Code 97 is used for supplies made in places that do not fall within any State or Union Territory, such as offshore installations or areas beyond the territorial baseline. Code 99 is used on the GST system for Centre Jurisdiction and is not a state code you would normally put on an invoice.",
   },
   {
+    question: "Which state code do I use for exports?",
+    answer:
+      "On an e-invoice for an export, use code 96 (Other Country) for both the place of supply and the buyer's state code, enter URP as the buyer's GSTIN and 999999 as the PIN code. Code 96 is not a state code, so it is not in the table above.",
+  },
+  {
     question: "Does the state code decide whether I charge CGST + SGST or IGST?",
     answer:
       "Yes, it is the quickest check. If the supplier's state code and the Place of Supply state code are the same, charge CGST and SGST in equal halves. If they differ, charge IGST at the full rate. Note that Place of Supply follows the IGST Act rules, so for goods it is usually where delivery ends, which may differ from the state in the buyer's GSTIN.",

@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "UPI QR invoice counter",
     "kirana POS billing",
   ],
+  robots: { index: false, follow: true },
   alternates: {
     canonical: "https://swiftgst.in/pos/",
   },

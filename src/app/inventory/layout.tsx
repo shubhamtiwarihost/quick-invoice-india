@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "GST product catalog",
     "offline inventory software",
   ],
+  robots: { index: false, follow: true },
   alternates: {
     canonical: "https://swiftgst.in/inventory/",
   },

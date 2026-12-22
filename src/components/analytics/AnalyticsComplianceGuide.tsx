@@ -19,7 +19,7 @@ export const ANALYTICS_FAQS: FaqItem[] = [
   {
     question: "What is the difference between Table 4 and Table 7 in Form GSTR-1?",
     answer:
-      "In the official GSTR-1 return filed on the GST portal: Table 4 is designated for B2B (Business-to-Business) taxable supplies made to GSTIN-registered buyers, requiring invoice-level details including buyer GSTIN, invoice number, date, and state code. Table 7 is designated for B2C (Business-to-Consumer) Small supplies made to unregistered retail consumers (where invoice value is under ₹2.5 Lakhs for inter-state, or any value for intra-state), reported consolidated by state and tax rate slab.",
+      "In the official GSTR-1 return filed on the GST portal: Table 4 is designated for B2B (Business-to-Business) taxable supplies made to GSTIN-registered buyers, requiring invoice-level details including buyer GSTIN, invoice number, date, and state code. Table 7 is designated for B2C (Business-to-Consumer) Small supplies made to unregistered retail consumers (where invoice value is up to ₹1 lakh for inter-state, or any value for intra-state), reported consolidated by state and tax rate slab.",
   },
   {
     question: "Why is Inventory Asset Value calculated at Cost Price rather than Selling Price?",

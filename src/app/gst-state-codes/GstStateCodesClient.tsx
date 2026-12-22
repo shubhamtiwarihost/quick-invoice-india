@@ -24,6 +24,34 @@ import {
 import { STATE_CODE_FAQS } from "./faqs";
 import { useInvoiceStore } from "@/lib/store";
 
+const POS_EXAMPLES = [
+  {
+    sale: "Goods delivered to a buyer in Pune",
+    pos: "27 Maharashtra",
+    tax: "CGST ₹900 + SGST ₹900",
+  },
+  {
+    sale: "Goods delivered to a buyer in Bengaluru",
+    pos: "29 Karnataka",
+    tax: "IGST ₹1,800",
+  },
+  {
+    sale: "Buyer from Gujarat collects the goods at your Mumbai shop and gives a Gujarat GSTIN",
+    pos: "27 Maharashtra, if delivery ends at the shop",
+    tax: "CGST ₹900 + SGST ₹900",
+  },
+  {
+    sale: "Design work for a client registered in Delhi",
+    pos: "07 Delhi",
+    tax: "IGST ₹1,800",
+  },
+  {
+    sale: "Buyer in Delhi asks you to ship the goods to their customer in Tamil Nadu (bill-to, ship-to)",
+    pos: "07 Delhi, the buyer who placed the order",
+    tax: "IGST ₹1,800",
+  },
+];
+
 export default function GstStateCodesClient() {
   const router = useRouter();
   const setClient = useInvoiceStore((s) => s.setClient);
@@ -108,7 +136,7 @@ export default function GstStateCodesClient() {
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
             <MapPin className="h-3.5 w-3.5 text-teal-700" />
-            Official CBIC 2-Digit GST Jurisdiction Directory
+            2-Digit GST State Code Directory
           </div>
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             GST State Code List: All Indian States & Union Territories
@@ -463,6 +491,61 @@ export default function GstStateCodesClient() {
             </Link>
             .
           </p>
+        </div>
+
+        {/* Worked examples */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+          <h2 className="text-lg font-bold text-slate-900">Which state code goes on the invoice? Worked examples</h2>
+          <p className="mt-2 text-xs leading-relaxed text-slate-600">
+            The place of supply decides the tax, not the buyer&apos;s address alone. In every example the
+            supplier is registered in Maharashtra (27).
+          </p>
+          <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 text-slate-600">
+                <tr>
+                  <th className="px-3 py-2.5 font-semibold">Sale</th>
+                  <th className="px-3 py-2.5 font-semibold">Place of supply</th>
+                  <th className="px-3 py-2.5 font-semibold">Tax on ₹10,000 at 18%</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-600">
+                {POS_EXAMPLES.map((ex) => (
+                  <tr key={ex.sale}>
+                    <td className="px-3 py-2.5">{ex.sale}</td>
+                    <td className="px-3 py-2.5 font-medium text-slate-900">{ex.pos}</td>
+                    <td className="px-3 py-2.5">{ex.tax}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Common mistakes */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+          <h2 className="text-lg font-bold text-slate-900">Common state code mistakes</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-xs leading-relaxed text-slate-600">
+            <li>
+              <strong>Dropping the leading zero.</strong> Delhi is 07, not 7. Excel removes the zero
+              unless the column is formatted as text.
+            </li>
+            <li>
+              <strong>Using vehicle or PIN codes.</strong> MH, DL and KA are vehicle registration codes. GST
+              uses its own numbers, which are also unrelated to the first digits of a PIN code.
+            </li>
+            <li>
+              <strong>Mixing up Andhra Pradesh and Telangana.</strong> Telangana is 36 and Andhra Pradesh is 37.
+            </li>
+            <li>
+              <strong>Treating Chandigarh as Punjab or Haryana.</strong> Chandigarh has its own code, 04. Punjab
+              is 03 and Haryana is 06, so sales between them are inter-state.
+            </li>
+            <li>
+              <strong>Using one GSTIN for every state.</strong> A business registered in two states has two
+              GSTINs with the same PAN but different state codes. Bill from the one making the supply.
+            </li>
+          </ul>
         </div>
 
         {/* Hindi summary */}

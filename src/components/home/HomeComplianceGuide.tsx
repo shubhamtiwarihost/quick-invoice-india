@@ -207,8 +207,8 @@ export function HomeComplianceGuide() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
               <li><strong>B2B Invoices (Table 4A):</strong> Invoices with the buyer&apos;s GSTIN populate Table 4A, auto-reflecting in the buyer&apos;s GSTR-2B for instant Input Tax Credit claiming.</li>
-              <li><strong>B2C Large (Table 5A):</strong> Inter-state supplies to unregistered persons where the invoice value exceeds ₹2.5 Lakhs must be reported invoice-wise.</li>
-              <li><strong>B2C Small (Table 7):</strong> All other retail cash memos and unregistered intra-state supplies are reported as state-wise consolidated summaries.</li>
+              <li><strong>B2C Large (Table 5A):</strong> Inter-state supplies to unregistered persons where the invoice value exceeds ₹1 lakh must be reported invoice-wise. The limit was ₹2.5 lakh until 31 July 2024.</li>
+              <li><strong>B2C Small (Table 7):</strong> All other sales to unregistered buyers (every intra-state sale, and inter-state sales up to ₹1 lakh) are reported as consolidated summaries by state and tax rate.</li>
             </ul>
             <p>
               With SwiftGST, you can export your entire batch of invoices directly to a <strong>CBIC-formatted GSTR-1 CSV file</strong> with one click,

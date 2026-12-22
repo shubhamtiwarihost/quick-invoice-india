@@ -14,11 +14,11 @@ const BASE_URL = "https://swiftgst.in";
  * time. Leave it undefined for pages whose content has not changed recently.
  */
 const PAGES: { path: string; updated?: string }[] = [
-  { path: "/", updated: "2026-10-22" },
+  { path: "/", updated: "2026-12-22" },
   { path: "/invoice/", updated: "2026-10-22" },
   { path: "/gst-calculator/", updated: "2026-10-22" },
   { path: "/hsn-finder/", updated: "2026-10-22" },
-  { path: "/gst-state-codes/", updated: "2026-10-22" },
+  { path: "/gst-state-codes/", updated: "2026-12-22" },
   { path: "/gstin-validator/", updated: "2026-10-22" },
   { path: "/composition-calculator/", updated: "2026-10-22" },
   { path: "/eway-bill-checker/" },
