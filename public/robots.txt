@@ -1,9 +1,0 @@
-# robots.txt for SwiftGST (https://swiftgst.in)
-User-agent: *
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-Disallow: /dashboard/
-Disallow: /settings/
-
-Sitemap: https://swiftgst.in/sitemap.xml

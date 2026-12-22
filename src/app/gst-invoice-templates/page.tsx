@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 
 interface TemplateCardData {
   title: string;
-  format: "Excel / XLS" | "Word / DOCX" | "Printable PDF";
+  format: "Excel / XLSX" | "Word / DOCX" | "Printable PDF";
   formatTagColor: string;
   description: string;
   features: string[];
@@ -64,17 +64,17 @@ interface TemplateCardData {
 const TEMPLATES: TemplateCardData[] = [
   {
     title: "Standard B2B Tax Invoice Format",
-    format: "Excel / XLS",
+    format: "Excel / XLSX",
     formatTagColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
     description:
-      "Complete B2B tax invoice spreadsheet with automated SUM and CGST/SGST/IGST tax formulas, place of supply lookup, and reverse charge indicator.",
+      "Complete B2B tax invoice spreadsheet with automatic totals, a reverse charge field, and formulas that pick CGST + SGST or IGST from the state codes.",
     features: [
-      "Automated CGST (9%) + SGST (9%) and IGST (18%) math formulas",
+      "Tax formulas for any GST rate, with CGST + SGST or IGST chosen automatically",
       "Official GSTR-1 Table 4 column compatibility",
       "Supplier & Recipient GSTIN, PAN, and Bank details fields",
       "Clean A4 print margins configured for instant printing",
     ],
-    downloadUrl: "/templates/standard-b2b-tax-invoice-format.xlsx",
+    downloadUrl: "/templates/standard-b2b-tax-invoice-format.xlsx?v=2",
     downloadFilename: "standard-b2b-tax-invoice-format.xlsx",
     onlineGeneratorUrl: "/?preset=b2b",
     onlineGeneratorLabel: "Generate B2B Invoice Online",
@@ -93,7 +93,7 @@ const TEMPLATES: TemplateCardData[] = [
       "Section 194J TDS deduction reference and PAN field",
       "LUT zero-rated export note for foreign dollar invoicing",
     ],
-    downloadUrl: "/templates/freelancer-simple-bill-format.docx",
+    downloadUrl: "/templates/freelancer-simple-bill-format.docx?v=2",
     downloadFilename: "freelancer-simple-bill-format.docx",
     onlineGeneratorUrl: "/freelancer-invoice-generator/",
     onlineGeneratorLabel: "Generate Freelancer Bill Online",
@@ -121,7 +121,7 @@ const TEMPLATES: TemplateCardData[] = [
   },
   {
     title: "Boutique & Tailoring Studio Bill",
-    format: "Excel / XLS",
+    format: "Excel / XLSX",
     formatTagColor: "bg-pink-100 text-pink-800 border-pink-200",
     description:
       "Tailored for custom stitching, fabric supply, and designer apparel. Pre-configured with 5% apparel job work (SAC 998822) and the 5% / 18% garment slabs (₹2,500 per piece rule).",
@@ -131,7 +131,7 @@ const TEMPLATES: TemplateCardData[] = [
       "Trial fitting date and alteration terms included",
       "Formula calculation for 5% & 18% apparel GST rates",
     ],
-    downloadUrl: "/templates/boutique-tailoring-bill-format.xlsx",
+    downloadUrl: "/templates/boutique-tailoring-bill-format.xlsx?v=2",
     downloadFilename: "boutique-tailoring-bill-format.xlsx",
     onlineGeneratorUrl: "/boutique-invoice-generator/",
     onlineGeneratorLabel: "Open Boutique Generator",
@@ -146,10 +146,10 @@ const TEMPLATES: TemplateCardData[] = [
     features: [
       "Walk-in B2C retail customer layout (no GSTIN required)",
       "Daily grocery items pre-seeded (Atta, Dal, Edible Oil)",
-      "Auto round-off grand total to the nearest whole rupee",
-      "Thermal printer and counter slip friendly dimensions",
+      "Round-off line and CGST + SGST split shown above the grand total",
+      "A5 page size, half of an A4 sheet, for counter use",
     ],
-    downloadUrl: "/templates/kirana-retail-cash-memo-format.docx",
+    downloadUrl: "/templates/kirana-retail-cash-memo-format.docx?v=2",
     downloadFilename: "kirana-retail-cash-memo-format.docx",
     onlineGeneratorUrl: "/kirana-store-bill-maker/",
     onlineGeneratorLabel: "Open Kirana Bill Maker",

@@ -96,8 +96,9 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  # HTML documents should always revalidate so users receive fresh updates
-  <FilesMatch "\.(html|htm)$">
+  # HTML, robots.txt, sitemap.xml and downloadable templates should always revalidate, so
+  # visitors and Google receive updates at once instead of a copy cached for a month
+  <FilesMatch "\.(html|htm|txt|xml|docx|xlsx|doc|xls|pdf)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 </IfModule>
